@@ -1,44 +1,44 @@
-Open computers can be used to read information from and control accelerators. to use OC with accelerators simply place a Accelerator Computer Port in the wall of the accelerator and hook a computer up to it. All commands are component commands. you can test them out in the lua prompt using `component.qmd_accelerator.` Here is what commands are available. 
+借助[OC]开放式电脑可以读取加速器的信息，也可以操纵加速器。只需要在加速器的一面墙上放置一个加速器电脑端口，并将电脑连接至端口即可实现操纵。 所有命令都是组件命令；你可以在使用`component.qmd_accelerator.`的lua提示符中进行测试。以下是可用命令。
 
 * isComplete()
 
-Returns Boolean. Returns if the accelerator is complete else false.
+返回布尔值。加速器是否完整。
 
 * isAcceleratorOn()
 
-Returns Boolean. Returns if the accelerator is on else false.
+返回布尔值。加速器是否处于开启状态。
 
 * getNumberOfRfCavity()
 
-Returns Integer. Returns the number of RF cavities in the accelerator.
+返回整型变量。加速器中射频腔的数量。
 
 * getNumberOfDipole()
 
-Returns Integer. Returns the number of dipole magnets in the accelerator.
+返回整型变量。加速器中双极磁铁的数量。
 
 * getNumberOfQuadrupole()
 
-Returns Integer. Returns the number of quadrupole magnets in the accelerator.
+返回整型变量。加速器中四极磁铁的数量。
 
 * getTemperature()
 
-Returns Integer. Returns the temperature of the accelerator.
+返回整型变量。加速器的温度。
 
 * getHeatBufferInfo()
 
-Returns Table with (stored_heat, heat_capacity). Returns information about the heat buffer. The amount of heat stored and it capacity.
+返回表格（热量存储（单位：H） `heat_stored`，热量空间（单位：H） `heat_capacity`）。热量缓存的信息。
 
 * getCoolingInfo()
 
-Returns Table with (cooling_fluid, cooling, max_coolant_in, max_coolant_out). Returns information about the cooling. The coolant name, cooling H/t and the maximum coolant in and out.
+返回表格（冷却液种类 `cooling_fluid`，加速器冷却（单位：H/t） `cooling`，最大冷却液输入 `max_coolant_in`，最大冷却液输出 `max_coolant_out`。冷却的信息。
 
 * getHeatingInfo()
 
-Returns Table with (internal_heating, external_heating, max_external_heating, ambient_temperature). Returns information about the Heating. The heating from accelerator components, the heating from the environment, the maximum heating from the environment and the ambient enviroment temperature.
+返回表格（加速器组件产热 `internal_heating`，环境产热 `external_heating`，最大环境产热 `max_external_heating`，环境温度 `ambient_temperature`)。热量产出的信息。
 
 * getSizeInfo()
 
-Returns Table with (x_length, y_length, z_length, volume, surface_area). Returns information about the size of the accelerator.
+返回表格（X轴长度`x_length`，Y轴长度 `y_length`，Z轴长度 `z_length`，整体体积 `volume`，表面积 `surface_area`。加速器尺寸的信息。
 
 
 * getBeamInfo()
