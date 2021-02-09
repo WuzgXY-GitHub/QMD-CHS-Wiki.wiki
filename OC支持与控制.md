@@ -10,19 +10,19 @@
 
 * getNumberOfRfCavity()
 
-返回整型变量。加速器中射频腔的数量。
+返回整型。加速器中射频腔的数量。
 
 * getNumberOfDipole()
 
-返回整型变量。加速器中双极磁铁的数量。
+返回整型。加速器中双极磁铁的数量。
 
 * getNumberOfQuadrupole()
 
-返回整型变量。加速器中四极磁铁的数量。
+返回整型。加速器中四极磁铁的数量。
 
 * getTemperature()
 
-返回整型变量。加速器的温度。
+返回整型。加速器的温度。
 
 * getHeatBufferInfo()
 
@@ -38,77 +38,76 @@
 
 * getSizeInfo()
 
-返回表格（X轴长度`x_length`，Y轴长度 `y_length`，Z轴长度 `z_length`，整体体积 `volume`，表面积 `surface_area`。加速器尺寸的信息。
-
+返回表格（X轴长度 `x_length`，Y轴长度 `y_length`，Z轴长度 `z_length`，整体体积 `volume`，表面积 `surface_area`）。加速器尺寸的信息。
 
 * getBeamInfo()
 
-Returns Table with (beam_length, beam_radius). Returns information about the beamline in the accelerator.
+返回表格（束流长度 `beam_length`，束流半径 `beam_radius`）。加速器中束流的信息。
 
 * getEnergyInfo()
 
-Returns Table with (energy_required, energy_stored, energy_capacity, energy_efficiency).Returns information energy of the accelerator.how much rf/t, how much rf stored, how much rf it can store and the overall energy efficiency of the accelerator.
+返回表格（需要能量（单位：RF/t） `energy_required`，能量存储（单位：RF） `energy_stored`，能量空间（单位：RF） `energy_capacity`，能量效能 `energy_efficiency`）。加速器能量的信息。
 
 * getStats()
 
-Returns Table with (accelerating_voltage, dipole_strength, quadrupole_strength, input_particle_min_energy).Returns information statsistics of the accelerator. Its accelerating voltage in kV, its dipole strength, its quadrupole strength and the minimum energy that a particle requires to be but into the accelerator in keV.
+返回表格（加速电压（单位：kV） `accelerating_voltage`，双极磁铁强度 `dipole_strength`，四极磁铁强度 `quadrupole_strength`，最小输入粒子能量 `input_particle_min_energy`）。加速器的各项统计。
 
 * hasParticle()
 
-Returns Boolean. True if the accelerator has a particle stack
+返回布尔值。加速器中是否有粒子。
 
 * getInputParticleInfo()
 
-Returns Table with (type, amount, energy, focus). Returns input particle stack parameters. The name of the type the particles, the pu/t of the particles, the energy of the particles in keV and the focus of the particle. **Note**: this is the particles inputted to the accelerator.
+返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。**输入**粒子堆的参数。
 
 * getOutputParticleInfo()
 
-Returns Table with (type, amount, energy, focus). Returns output particle stack parameters. The name of the type the particles, the pu/t of the particles, the energy of the particles in keV and the focus of the particle. **Note**: this is the particles outputted from the accelerator this is seen in the accelerator gui.
+返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。**输出**粒子堆的参数。
 
 * getSynchrotronParticleInfo()
 
-Returns Table with (type, amount, energy, focus). Returns synchrotron ports particle stack parameters. The name of the type the particles, the pu/t of the particles, the energy of the particles in keV and the focus of the particle.
+返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。同步接口粒子堆的参数。
 
 * getParticleInfo()
 
-Returns Table with (type, mass, energy, charge, spin, interacts_with_em, interacts_with_weak, interacts_with_stong). Returns information about the particle in the accelerator. The name of the particle, mass in MeV/c^2, charge, spin, does it interact via the electromagnetic force, does it interact via the weak force, does it interact via the strong force.
+返回表格（粒子名称 `type`，质量 `mass`，能量 `energy`，电荷 `charge`，自旋 `spin`，是否与电磁力相互作用 `interacts_with_em`，是否与弱力相互作用 `interacts_with_weak`，是否与强力相互作用 `interacts_with_strong`）。加速器中粒子的信息。
 
 * hasIonSource()
 
-Returns Boolean. Returns if the accelerator has an ion source. 
+返回布尔值。加速器是否包含离子源（方块）。
 
 * getIonSourceInfo()
 
-Returns Table with (source_item, particle_type, amount, energy, focus). Returns information about the ion source. The name of the source item, the name of the particle the item produces, the pu/t it makes, the initial energy of the particles, the initial focus of the particle.
+返回表格（源名称 `source_item`，产出粒子种类 `particle_type`，产出粒子数量（单位：pu/t） `amount`，产出粒子初始能量 `energy`，产出粒子初始聚焦 `focus`）。离子源的信息。
 
-* setEnergyPercetage(int energyPercentage)
+* setEnergyPercetage(整型丨能量百分点 `energyPercentage`)
 
-Returns Integer. Changes the output particle energy to this percentage of the max energy (For decelerators it outputs the opposite percentage e.g. 15% -> 85% output energy). Can only be between 5 and 100 inclusive or 0 to turn of accelerator entirely. For beam diverters this only turns it on/off. Returns what the EnergyPercetage setting was set to.")
+返回整型。将输出粒子能量变为最大能量与此百分比的乘积（操纵减速器时，输出的会是本百分比与一的差，例如15%变为85%）。范围为[5,100]或0，设为0时将彻底关闭加速器。操纵束流转向器时仅会打开/关闭结构。
 
 * getEnergyPercetage()
 
-Returns Integer. Returns the energyPercentage setting.
+返回整型。能量百分点的设置。
 
-* setComputerControlled(boolean computerControlled)
+* setComputerControlled(布尔值丨打开/关闭电脑控制模式 `computerControlled`)
 
-Returns boolean. Turns computer controlled mode on/off. With this on accelerator controller ignores redstone. T=Returns what it was set to. 
+返回布尔值。打开/关闭电脑控制模式。处于此模式下时，加速器控制器的状态不受红石信号影响。
 
 * isComputerControlled()
 
-Returns Boolean. Returns if accelerator is in computer controlled mode
+返回布尔值。是否处于电脑控制模式下。
 
-* isBeamPort(int x, int y, int z)
+* isBeamPort(整型丨x值,整型丨y值,整型丨z值)
 
-Returns Boolean. Returns if position (x,y,z) is a beam port.
+返回布尔值。位于 (x,y,z) 的方块是否是束流接口。
 
-* swichBeamPort(int x, int y, int z)
+* swichBeamPort(整型丨x值,整型丨y值,整型丨z值)
 
-Returns Boolean. Returns if the beam port at (x,y,z)  mode was switched.
+返回布尔值。Returns if the beam port at (x,y,z)  mode was switched.
 
-* getBeamPortMode(int x, int y, int z)
+* getBeamPortMode(整型丨x值,整型丨y值,整型丨z值)
 
-Returns string. Returns beam port at (x,y,z) mode. Returns `invalid` if invalid beam port otherwise either `input`, `output` or `disabled`.
+返回字符串。位于 (x,y,z) 的束流接口的模式。`invalid` 代表无效，`input` 代表输入，`output` 代表输出，`disabled` 代表禁用。
 
-* getBeamPortSwitchMode(int x, int y, int z)
+* getBeamPortSwitchMode(整型丨x值,整型丨y值,整型丨z值)
 
-Returns String. Returns beam port at (x,y,z) switch mode. Returns `invalid` if invalid beam port otherwise either `input` or `output`.
+返回字符串。Returns beam port at (x,y,z) switch mode. Returns `invalid` if invalid beam port otherwise either `input` or `output`.
