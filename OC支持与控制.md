@@ -66,7 +66,7 @@
 
 * getSynchrotronParticleInfo()
 
-返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。同步接口粒子堆的参数。
+返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。同步端口粒子堆的参数。
 
 * getParticleInfo()
 
@@ -98,16 +98,16 @@
 
 * isBeamPort(整型丨x值,整型丨y值,整型丨z值)
 
-返回布尔值。位于 (x,y,z) 的方块是否是束流接口。
+返回布尔值。位于 (x,y,z) 的方块是否为束流端口。
 
 * swichBeamPort(整型丨x值,整型丨y值,整型丨z值)
 
-返回布尔值。Returns if the beam port at (x,y,z)  mode was switched.
+返回布尔值。将位于 (x,y,z) 的束流端口切换为红石设置下的模式（此模式可通过手持多功能工具按住Shift右击束流端口选择；束流端口会在收到红石信号时变为此模式）。也会切换无效束流端口的模式；只会在该方块不是束流端口时返回 `false`。
 
 * getBeamPortMode(整型丨x值,整型丨y值,整型丨z值)
 
-返回字符串。位于 (x,y,z) 的束流接口的模式。`invalid` 代表无效，`input` 代表输入，`output` 代表输出，`disabled` 代表禁用。
+返回字符串。位于 (x,y,z) 的束流端口的模式，`invalid` 代表无效，`input` 代表输入，`output` 代表输出，`disabled` 代表禁用。
 
 * getBeamPortSwitchMode(整型丨x值,整型丨y值,整型丨z值)
 
-返回字符串。Returns beam port at (x,y,z) switch mode. Returns `invalid` if invalid beam port otherwise either `input` or `output`.
+返回字符串。位于 (x,y,z) 的束流端口红石设置下的模式，`invalid` 代表无效，`input` 代表输入，`output` 代表输出。
