@@ -1,159 +1,147 @@
-Quantum Minecraft Dynamics has Crafttweaker (CT) integration for almost all machines, recipes and processes. On this page is the current list of methods and how to use them.
+本模组对[CrT]CraftTweaker作了集成，几乎所有机器的处理方式（配方）都受支持。本页包括当前的方法列表以及使用说明。
 
-# Syntax
-Since Particles Stacks have more than just an amount associated with them the syntax about that data is slightly different than with Item and Fluid stacks in Normal CT. 
+# 语法
+粒子堆（Particle Stack）与物品堆或流体堆等等有所不同，其属性并不仅仅是一个表示数量的数字，因此有关其数据的语法与常见的略有不同。
 
-In CT item stacks and fluid stacks are defined by objects like `<minecraft:stick>` or `<liquid:water>`. There is then a operator on the object like `*` to modify it. An example is `<minecraft:stick>*12` this changes the itemstack to have 12 items. This is same for fluidstacks.
+在CrT中，物品堆或流体堆由 `<minecraft:stick>` 或 `<liquid:water>` 一类对象定义。对象后的运算符（例如 `*`）可以修饰它，例如 `<minecraft:stick>*12` 代表此物品堆有12个物品。流体堆亦然。
 
-For particle stacks the syntax is like `<particle:proton>`. But there are more operators to change the different types of data about the particle stacks. The operator `*` still exist and it does change the amount i.e particle units. But there is also `^` which changes the Energy of the stack and `~` which changes the focus of the stack. By Itself `<particle:electron>` means a particle stack of electrons with 1 pu and a energy of 0 keV and focus 0 (electron, 1 pu, 0 keV, 0). `<particle:electron>^1000` means (electron, 1 pu, 1000 keV, 0) and `<particle:electron>~4.2` means (electron, 1 pu, 0 keV, 4.2). Combining all the data together is like `((<particle:electron>*50)^1000)~4.2` which means (electron, 50 pu, 1000 keV, 4.2). Note each time the operation is applied to the thing in () without the () it applies the operator to the numbers which is very different e.g. `1000~4.2 = 10004.2`
+粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为1 pu、所携能量为0 keV、聚焦为0的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
 
-The rest of the syntax is just like normal Nuclearcraft CT integration e.g null means a empty stack etc.
+其余部分则与核电工艺自身的CrT兼容相同，例如 `null` 代表空粒子堆，等等。
 
-Notation is the same system as Nuclearcraft. Variables in {} are optional
+注解系统亦与核电工艺相同。`{}` 中的变量是可选的。
 
-# Methods
+# 方法
 
-## Ore leacher
-
+## 矿石过滤器
 * mods.qmd.ore_leacher.addRecipe(IIngredient inputItem,IIngredient inputFluid1, IIngredient inputFluid2, IIngredient inputfluid3, IIngredient outputItem1, IIngredient outputItem2, IIngredient OutputItem3, {double timeMultiplier, double powerMultiplier, double processRadiation})
 * mods.qmd.ore_leacher.removeAllRecipes()
 * mods.qmd.ore_leacher.removeWithOutput(IIngredient outputItem1, IIngredient  outputItem2, IIngredient  outputItem3)
 * mods.qmd.ore_leacher.removeWithInput(IIngredient inputItem, IIngredient inputFluid1, inputFluid2, IIngredient inputFluid3)
 
-### Examples 
+### 例子
 `mods.qmd.ore_leacher.addRecipe(<ore:oreUranium>, <liquid:nitric_acid>*16, <liquid:water>*20, <liquid:sulfuric_acid>*16, <ore:dustUranium>*3,<ore:dustCopper>*2,<ore:dustChromium>, 1.0, 5.0, 0.001);`
 
 
-## Irradiator
+## 辐照器
 * mods.qmd.irradiator.addRecipe(IIngredient inputItem, IIngredient outputItem , {double timeMultiplier, double powerMultiplier, double processRadiation}) 
 
-**Note**: powerMultiplier doesn't do anything.
+**注意：**`powerMultiplier` 什么用也没有。
 
 * mods.qmd.irradiator.removeAllRecipes() 
 * mods.qmd.irradiator.removeWithOutput(IIngredient outputItem)
 * mods.qmd.irradiator.removeWithInput(IIngredient inputItem)
 
-## Target Chamber
+## 靶室
 * mods.qmd.target_chamber.addRecipe(IIngredient inputItem, IIngredient inputParticle, IIngredient outputItem, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, long maxEnergy, double crossSection, {long energyReleased, double processRadiation})
 * mods.qmd.target_chamber.removeRecipeWithInput(IIngredient inputItem, IIngredient inputParticle)
 * mods.qmd.target_chamber.removeAllRecipes()
 
-### Examples 
+### 例子
 `mods.qmd.target_chamber.addRecipe(<ore:ingotGold>, ((<particle:tau>*10000000)^50000)~2.0, <minecraft:diamond>, <particle:positron>*2, <particle:higgs_boson>, <particle:electron>*2, 53000, 0.53, -20000, 0.001);`
 
-**Note**: the input particles amount is the amount of particles needed to convert the item, Its energy is the minimum energy and its focus is the minimum focus. The output particles amount is the max amount/t released per input particle/t. The convention(i.e not required but recommended) is that positive particles are in outputParticle1, neutral particles in outputParticle2 and negitive particles in outputParticle3. This is because outputParticle2 can't be steered so will always come out the back of the chamber.
+**注意：**输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
-## Decay Chamber
+## 衰变室
 * mods.qmd.decay_chamber.addRecipe(IIngredient inputParticle, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, double crossSection, {long energyReleased, double processRadiation, long maxEnergy})
 * mods.qmd.decay_chamber.removeRecipeWithInput(IIngredient inputParticle)
 * mods.qmd.decay_chamber.removeAllRecipes()
 
-### Examples 
+### 例子
 `mods.qmd.target_chamber.addRecipe(<particle:tau>, <particle:electron_antineutrino>, <particle:tua_neutrino>, <particle:electron>, 0.5)`
 
-**Note**: the input particles its energy is the minimum energy and its focus is the minimum focus. The output particles amount is the max amount/t released per input particle/t. The convention(i.e not required but recommended) is that positive particles are in outputParticle1, neutral particles in outputParticle2 and negitive particles in outputParticle3. This is because outputParticle2 can't be steered so will always come out the back of the chamber.
+**注意：**输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
-## Beam Dump
+## 束流收集器
 * mods.qmd.beam_dump.addRecipe(IIngredient inputParticle, IIngredient outputFluid, {long maxEnergy})
 * mods.qmd.beam_dump.removeRecipeWithInput(IIngredient inputParticle)
 * mods.qmd.beam_dump.removeAllRecipes()
 
-### Examples 
+### 例子
 `mods.qmd.beam_dump.addRecipe(<particle:higgs_boson>^50000, <liquid:water>, 100000);`
 
-
-## Ion Source
-
+## 离子源
 * mods.qmd.accelerator_source.addRecipe(IIngredient inputItem, IIngredient outputParticle)
 * mods.qmd.accelerator_source.removeRecipeWithInput(IIngredient inputItem)
 * mods.qmd.accelerator_source.removeAllRecipes()
 
-### Examples
+### 例子
 `mods.qmd.accelerator_source.addRecipe(<minecraft:iron_hoe>, ((<particle:pion_plus>*30)^500)~0.2);`
 
-**Note**: the input items durability is used up at 1 per second if the item does not have a durability it will never be used up. The output particles amount is the particle units released per tick, its energy is the starting energy of the particles and its focus is the starting focus of the particles.
+**注意：**输入物品的耐久度每秒减少1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每t释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
 
-## Accelerator cooling
+## 加速器冷却
 * mods.qmd.accelerator_cooling.addRecipe(IIngredient inputFluid, IIngredient outputFluid , int heatRemoved) 
 * mods.qmd.accelerator_cooling.removeAllRecipes() 
 * mods.qmd.accelerator_cooling.removeWithOutput(IIngredient outputFluid)
 * mods.qmd.accelerator_cooling.removeWithInput(IIngredient inputItem)
 
-### Examples
+### 例子
 `mods.qmd.accelerator_cooling.addRecipe(<liquid:liquid_neon>, <liquid:neon>*64,1000);`
 
-**Note**: the temperate the accelerator cools to is dependent on the temperature of the input fluid! 
+**注意：**加速器能冷却到的温度与输入流体有关！
 
-# Particles
-Here is a list of the names of particle in QMD:
+# 粒子
+下面是本模组中所有粒子的列表：
 
-| Quarks       |                |                 |                   |               |                  |
+| 夸克       |                |                 |                   |               |                  |
 |--------------|----------------|-----------------|-------------------|---------------|------------------|
 | up_quark     | down_quark     | charm_quark     | strange_quark     | top_quark     | bottom_quark     |
 | antiup_quark | antidown_quark | anticharm_quark | antistrange_quark | antitop_quark | antibottom_quark |
 
-
-| Leptons  |          |         |                       |                   |                  |
+| 轻子  |          |         |                       |                   |                  |
 |----------|----------|---------|-----------------------|-------------------|------------------|
 | electron | muon     | tau     | electron_neutrino     | muon_neutrino     | tau_neutrino     |
 | positron | antimuon | antitau | electron_antineutrino | muon_antineutrino | tau_antineutrino |
 
-| Bosons |       |               |                       |             |
+| 玻色子 |       |               |                       |             |
 |--------|-------|---------------|-----------------------|-------------|
 | photon | gluon | w_plus_boson  | z_boson               | higgs_boson |
 |        |       | w_minus_boson |                       |             |
 
-
-| Baryons    |             |
+| 重子    |             |
 |------------|-------------|
 | proton     | neutron     |
 | antiproton | antineutron |
 
-
-| Nuclei/Ions  |            |            |           |           |
+| 原子核/离子  |            |            |           |           |
 |--------------|------------|------------|-----------|-----------|
 | deuteron     | triton     | helion     | alpha     | boron_ion |
 | antideuteron | antitriton | antihelion | antialpha |           |
 
-
-| Mesons |  |  |
-|-|-|-|
+| 介子 |  |  |
 | pion_plus | kaon_plus | eta |
 | pion_naught | kaon_naught | eta_prime |
 | pion_minus | antikaon_naught | charmed_eta |
 |  | kaon_minus | bottom_eta |
 
-| Other    |   |
+| 其他    |   |
 |----------|---|
 | glueball |   |
 
+## 添加自定义的粒子
+完全添加一种新粒子需要同时安装[CoT]ContentTweaker。
 
-
-
-## Adding Custom Particles
-For full adding of custom particles You will need contenttweaker also installed.
-
-For adding a custom particle the addParticle method must be triggered in preinit for it not to have any errors this is done by creating a separate script that has '#loader preinit' at the top. In this script add your particles with:
+为避免出现错误，添加粒子时 `addParticle` 方法必须在预加载阶段即被调用，因此你必须在一个单独的脚本顶部加入一行 `#loader preinit`。在此脚本中按照下面的方法添加粒子：
 
 * mods.qmd.particle.addParticle(String custom_name, String textureLocation, double mass, double charge, double spin, { boolean weakCharged, boolean coloured})
 
-The texture location is in \resources\contenttweaker\textures\particles\ plus the textureLocation e.g 'particle.png'
-Once created your particle can be used in other scripts via <particle:custom_name>
+材质的位置为 `\resources\contenttweaker\textures\particles\` 加上 `textureLocation`（例如 `particle.png`）。创建此粒子后你便可以在其他脚本中用 <particle:custom_name> 指代它了。
 
-For setting the in game name and description it can be done by a .lang file in \resources\contenttweaker\lang\ with the variables : qmd.particle.custom_name.name and qmd.particle.custom_name.desc
+设置游戏内名称和描述可以通过在位于 `\resources\contenttweaker\lang\` 的语言文件中添加包含下面变量的条目实现：`qmd.particle.custom_name.name` 与 `qmd.particle.custom_name.desc`。
 
-Other information can be add to the particle after creation like what component particles it is made of:
+创建后你也可以为粒子添加其他信息，例如其构成（包含的粒子）：
 
 * mods.qmd.particle.addComponentParticle(IIngredient particle, IIngredient componentParticle)
 
-or what its antiparticle is (otherwise it is its own antiparticle):
+以及其反粒子（未设定则其本身即其反粒子）：
 
 * mods.qmd.particle.addAntiParticle(IIngredient particle, IIngredient antiParticle)
 
-### Example
-If you wanted to add a uranium 238 ion and its antiparticle you could do:
+### 例子
+如果你想要添加一个铀-238离子及其反粒子，你可以参考下面的内容：
 
-In one script:
+在某一脚本中：
 
 ```
 #loader preinit
@@ -163,7 +151,7 @@ mods.qmd.particle.addParticle("u_238_ion", "uranium_238_ion.png", 221740.92, 1.0
 mods.qmd.particle.addParticle("a_u_238_ion", "antiuranium_238_ion.png", 221740.92, -1.0, 0.0);
 ```
 
-In another script:
+在另一脚本中：
 
 ```
 mods.qmd.particle.addComponentParticle(<particle:u_238_ion>, <particle:proton>*92);
@@ -177,9 +165,10 @@ mods.qmd.particle.addComponentParticle(<particle:a_u_238_ion>, <particle:positro
 mods.qmd.particle.addAntiParticle(<particle:u_238_ion>, <particle:a_u_238_ion>);
 ```
 
-# Advanced features
-Other things you can do in a script is access some parameters of 
-ParticleStacks:
+# 高级特性
+其他你可以在脚本中设置的参数：
+
+粒子堆：
 
 * <particle:name>.definition
 * <particle:name>.NAME
@@ -188,8 +177,7 @@ ParticleStacks:
 * <particle:name>.amount
 * <particle:name>.focus
 
-
-or Particles via:
+粒子：
 
 * <particle:name>.definition.NAME
 * <particle:name>.definition.displayName

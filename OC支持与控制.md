@@ -58,7 +58,7 @@
 
 * getInputParticleInfo()
 
-返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。**输入**粒子堆的参数。
+返回表格（粒子名称 `type`，粒子数量（单位：pu/t） `amount`，粒子能量（单位：keV） `energy`，粒子聚焦 `focus`）。**输入**粒子堆（Particle Stack）的参数。
 
 * getOutputParticleInfo()
 
