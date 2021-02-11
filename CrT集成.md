@@ -26,7 +26,8 @@
 ## 辐照器
 * mods.qmd.irradiator.addRecipe(IIngredient inputItem, IIngredient outputItem , {double timeMultiplier, double powerMultiplier, double processRadiation}) 
 
-**注意：**​`powerMultiplier` 什么用也没有。
+**注意：**
+`powerMultiplier` 什么用也没有。
 
 * mods.qmd.irradiator.removeAllRecipes() 
 * mods.qmd.irradiator.removeWithOutput(IIngredient outputItem)
@@ -40,7 +41,8 @@
 ### 例子
 `mods.qmd.target_chamber.addRecipe(<ore:ingotGold>, ((<particle:tau>*10000000)^50000)~2.0, <minecraft:diamond>, <particle:positron>*2, <particle:higgs_boson>, <particle:electron>*2, 53000, 0.53, -20000, 0.001);`
 
-**注意：**​输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
+**注意：**
+输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
 ## 衰变室
 * mods.qmd.decay_chamber.addRecipe(IIngredient inputParticle, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, double crossSection, {long energyReleased, double processRadiation, long maxEnergy})
@@ -50,7 +52,8 @@
 ### 例子
 `mods.qmd.target_chamber.addRecipe(<particle:tau>, <particle:electron_antineutrino>, <particle:tua_neutrino>, <particle:electron>, 0.5)`
 
-**注意：**​输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
+**注意：**
+输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
 ## 束流收集器
 * mods.qmd.beam_dump.addRecipe(IIngredient inputParticle, IIngredient outputFluid, {long maxEnergy})
@@ -68,7 +71,8 @@
 ### 例子
 `mods.qmd.accelerator_source.addRecipe(<minecraft:iron_hoe>, ((<particle:pion_plus>*30)^500)~0.2);`
 
-**注意：**​输入物品的耐久度每秒减少1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每t释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
+**注意：**
+输入物品的耐久度每秒减少1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每t释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
 
 ## 加速器冷却
 * mods.qmd.accelerator_cooling.addRecipe(IIngredient inputFluid, IIngredient outputFluid , int heatRemoved) 
@@ -79,7 +83,8 @@
 ### 例子
 `mods.qmd.accelerator_cooling.addRecipe(<liquid:liquid_neon>, <liquid:neon>*64,1000);`
 
-**注意：**​加速器能冷却到的温度与输入流体有关！
+**注意：**
+加速器能冷却到的温度与输入流体有关！
 
 # 粒子
 下面是本模组中所有粒子的列表：
