@@ -134,7 +134,7 @@
 
 材质的位置为 `\resources\contenttweaker\textures\particles\` 加上 `textureLocation`（例如 `particle.png`）。创建此粒子后你便可以在其他脚本中用 <particle:custom_name> 指代它了。
 
-设置游戏内名称和描述可以通过在位于 `\resources\contenttweaker\lang\` 的语言文件中添加包含下面变量的条目实现：`qmd.particle.custom_name.name` 与 `qmd.particle.custom_name.desc`。
+设定游戏内名称和描述可以通过在位于 `\resources\contenttweaker\lang\` 的语言文件中添加包含下面变量的条目实现：`qmd.particle.custom_name.name` 与 `qmd.particle.custom_name.desc`。
 
 创建后你也可以为粒子添加其他信息，例如其构成（包含的粒子）：
 
@@ -172,7 +172,7 @@ mods.qmd.particle.addAntiParticle(<particle:u_238_ion>, <particle:a_u_238_ion>);
 ```
 
 # 高级特性
-其他你可以在脚本中设置的参数：
+其他你可以在脚本中设定的参数：
 
 粒子堆：
 
