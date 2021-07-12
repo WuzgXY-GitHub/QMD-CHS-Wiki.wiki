@@ -1,13 +1,13 @@
-本模组对[CrT]CraftTweaker作了集成，几乎所有机器的处理方式（配方）都受支持。本页包括当前的方法列表以及使用说明。
+本模组对 [CrT]CraftTweaker 作了集成，几乎所有机器的处理方式（配方）都受支持。本页包括当前的方法列表以及使用说明。
 
 # 语法
 粒子堆（Particle Stack）与物品堆或流体堆等等有所不同，其属性并不仅仅是一个表示数量的数字，因此有关其数据的语法与常见的略有不同。
 
-在CrT中，物品堆或流体堆由 `<minecraft:stick>` 或 `<liquid:water>` 一类对象定义。对象后的运算符（例如 `*`）可以修饰它，例如 `<minecraft:stick>*12` 代表此物品堆有12个物品。流体堆亦然。
+在 CrT 中，物品堆或流体堆由 `<minecraft:stick>` 或 `<liquid:water>` 一类对象定义。对象后的运算符（例如 `*`）可以修饰它，例如 `<minecraft:stick>*12` 代表此物品堆有 12 个物品。流体堆亦然。
 
-粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为1 pu、所携能量为0 keV、聚焦为0的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
+粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为 1 pu、所携能量为 0 keV、聚焦为0的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
 
-其余部分则与核电工艺自身的CrT兼容相同，例如 `null` 代表空粒子堆，等等。
+其余部分则与核电工艺自身的 CrT 兼容相同，例如 `null` 代表空粒子堆，等等。
 
 注解系统亦与核电工艺相同。`{}` 中的变量是可选的。
 
@@ -42,7 +42,7 @@
 `mods.qmd.target_chamber.addRecipe(<ore:ingotGold>, ((<particle:tau>*10000000)^50000)~2.0, <minecraft:diamond>, <particle:positron>*2, <particle:higgs_boson>, <particle:electron>*2, 53000, 0.53, -20000, 0.001);`
 
 **注意：**
-输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
+输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每 t 输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
 ## 衰变室
 * mods.qmd.decay_chamber.addRecipe(IIngredient inputParticle, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, double crossSection, {long energyReleased, double processRadiation, long maxEnergy})
@@ -53,7 +53,7 @@
 `mods.qmd.target_chamber.addRecipe(<particle:tau>, <particle:electron_antineutrino>, <particle:tua_neutrino>, <particle:electron>, 0.5)`
 
 **注意：**
-输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每t输入的最大每t输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
+输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每 t 输入的最大每 t 输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
 ## 束流收集器
 * mods.qmd.beam_dump.addRecipe(IIngredient inputParticle, IIngredient outputFluid, {long maxEnergy})
@@ -72,7 +72,7 @@
 `mods.qmd.accelerator_source.addRecipe(<minecraft:iron_hoe>, ((<particle:pion_plus>*30)^500)~0.2);`
 
 **注意：**
-输入物品的耐久度每秒减少1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每t释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
+输入物品的耐久度每秒减少 1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每 t 释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
 
 ## 加速器冷却
 * mods.qmd.accelerator_cooling.addRecipe(IIngredient inputFluid, IIngredient outputFluid , int heatRemoved) 
@@ -126,7 +126,7 @@
 | glueball |   |
 
 ## 添加自定义的粒子
-完全添加一种新粒子需要同时安装[CoT]ContentTweaker。
+完全添加一种新粒子需要同时安装 [CoT]ContentTweaker。
 
 为避免出现错误，添加粒子时 `addParticle` 方法必须在预加载阶段即被调用，因此你必须在一个单独的脚本顶部加入一行 `#loader preinit`。在此脚本中按照下面的方法添加粒子：
 
@@ -145,7 +145,7 @@
 * mods.qmd.particle.addAntiParticle(IIngredient particle, IIngredient antiParticle)
 
 ### 例子
-如果你想要添加一个铀-238离子及其反粒子，你可以参考下面的内容：
+如果你想要添加一个铀-238 离子及其反粒子，你可以参考下面的内容：
 
 在某一脚本中：
 
