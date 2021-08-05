@@ -30,7 +30,7 @@
 
 * getCoolingInfo()
 
-返回表格（冷却液种类 `cooling_fluid`，加速器冷却（单位：H/t） `cooling`，最大冷却液输入 `max_coolant_in`，最大冷却液输出 `max_coolant_out`。冷却的信息。
+返回表格（冷却剂种类 `cooling_fluid`，加速器冷却（单位：H/t） `cooling`，最大冷却剂输入 `max_coolant_in`，最大冷却剂输出 `max_coolant_out`。冷却的信息。
 
 * getHeatingInfo()
 
