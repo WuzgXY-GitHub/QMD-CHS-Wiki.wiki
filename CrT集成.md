@@ -5,7 +5,7 @@
 
 在 CrT 中，物品堆或流体堆由 `<minecraft:stick>` 或 `<liquid:water>` 一类对象定义。对象后的运算符（例如 `*`）可以修饰它，例如 `<minecraft:stick>*12` 代表此物品堆有 12 个物品。流体堆亦然。
 
-粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为 1 pu、所携能量为 0 keV、聚焦为0的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
+粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为 1 pu、所携能量为 0 keV、聚焦为 0 的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
 
 其余部分则与核电工艺自身的 CrT 兼容相同，例如 `null` 代表空粒子堆，等等。
 
@@ -16,8 +16,8 @@
 ## 矿石过滤器
 * mods.qmd.ore_leacher.addRecipe(IIngredient inputItem,IIngredient inputFluid1, IIngredient inputFluid2, IIngredient inputfluid3, IIngredient outputItem1, IIngredient outputItem2, IIngredient OutputItem3, {double timeMultiplier, double powerMultiplier, double processRadiation})
 * mods.qmd.ore_leacher.removeAllRecipes()
-* mods.qmd.ore_leacher.removeWithOutput(IIngredient outputItem1, IIngredient  outputItem2, IIngredient  outputItem3)
-* mods.qmd.ore_leacher.removeWithInput(IIngredient inputItem, IIngredient inputFluid1, inputFluid2, IIngredient inputFluid3)
+* mods.qmd.ore_leacher.removeRecipeWithOutput(IIngredient outputItem1, IIngredient  outputItem2, IIngredient  outputItem3)
+* mods.qmd.ore_leacher.removeRecipeWithInput(IIngredient inputItem, IIngredient inputFluid1, inputFluid2, IIngredient inputFluid3)
 
 ### 例子
 `mods.qmd.ore_leacher.addRecipe(<ore:oreUranium>, <liquid:nitric_acid>*16, <liquid:water>*20, <liquid:sulfuric_acid>*16, <ore:dustUranium>*3,<ore:dustCopper>*2,<ore:dustChromium>, 1.0, 5.0, 0.001);`
@@ -30,8 +30,8 @@
 `powerMultiplier` 什么用也没有。
 
 * mods.qmd.irradiator.removeAllRecipes() 
-* mods.qmd.irradiator.removeWithOutput(IIngredient outputItem)
-* mods.qmd.irradiator.removeWithInput(IIngredient inputItem)
+* mods.qmd.irradiator.removeRecipeWithOutput(IIngredient outputItem)
+* mods.qmd.irradiator.removeRecipeWithInput(IIngredient inputItem)
 
 ## 靶室
 * mods.qmd.target_chamber.addRecipe(IIngredient inputItem, IIngredient inputParticle, IIngredient outputItem, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, long maxEnergy, double crossSection, {long energyReleased, double processRadiation})
@@ -55,6 +55,17 @@
 **注意：**
 输入粒子所指为转化物品所需的最少粒子数，其能量与聚焦亦然，皆指最小值。输出粒子的数量为每粒子每 t 输入的最大每 t 输出。惯例（不强制要求，但受推荐）的操作是携正电的粒子由 `outputParticle1` 输出，呈电中性的粒子由 `outputParticle2` 输出，携负电的粒子由 `outputParticle3` 输出，原因是 `outputParticle2` 一定会从粒子室输入面正对的那面输出。
 
+## 碰撞室
+* mods.qmd.collision_chamber.addRecipe(IIngredient inputParticle1, IIngredient inputParticle2, IIngredient outputParticle1, IIngredient outputParticle2, IIngredient outputParticle3, IIngredient outputParticle4, long maxEnergy, double crossSection, {long energyReleased, double processRadiation})
+* mods.qmd.collision_chamber.removeRecipeWithInput(IIngredient input1Particle, IIngredient input2Particle)
+* mods.qmd.collision_chamber.removeAllRecipes()
+
+### 例子 
+`mods.qmd.collision_chamber.addRecipe((<particle:proton>^137378000)~5, (<particle:proton>^137378000)~5, <particle:higgs_boson>*2, <particle:sigma_plus>, <particle:kaon_plus>, null,3, 0.01,-249778000)`
+
+**注意：**
+范围内的最小粒子能量是 `inputParticle1` 的能量与 `inputParticle2` 的能量之和。
+
 ## 束流收集器
 * mods.qmd.beam_dump.addRecipe(IIngredient inputParticle, IIngredient outputFluid, {long maxEnergy})
 * mods.qmd.beam_dump.removeRecipeWithInput(IIngredient inputParticle)
@@ -69,10 +80,10 @@
 * mods.qmd.accelerator_source.removeAllRecipes()
 
 ### 例子
-`mods.qmd.accelerator_source.addRecipe(<minecraft:iron_hoe>, ((<particle:pion_plus>*30)^500)~0.2);`
+`mods.qmd.accelerator_source.addRecipe(<minecraft:dirt>, ((<particle:pion_plus>*30)^500)~0.2);`
 
 **注意：**
-输入物品的耐久度每秒减少 1，如果该物品没有耐久度则永远不会被用尽。输出粒子的数量为每 t 释放的数量（单位：pu），其能量与聚焦皆与初始值相同。
+物品只会在 `extend` 了 `IItemAmount` 时才会被消耗，目前仅有本模组的单元如此。
 
 ## 加速器冷却
 * mods.qmd.accelerator_cooling.addRecipe(IIngredient inputFluid, IIngredient outputFluid , int heatRemoved) 
@@ -85,6 +96,14 @@
 
 **注意：**
 加速器能冷却到的温度与输入流体有关！
+
+## 核合成室
+* mods.qmd.nucleosynthesis_chamber.addRecipe(IIngredient inputFluid1, IIngredient inputFluid2, IIngredient inputParticle, IIngredient outputFluid1, IIngredient outputFluid2, long heatRelased, {long maxEnergy})
+* mods.qmd.nucleosynthesis_chamber.removeRecipeWithInput(IIngredient inputFluid1, IIngredient inputFluid2, IIngredient inputParticle) 
+* mods.qmd.nucleosynthesis_chamber.removeAllRecipes()
+
+### 例子
+`mods.qmd.nucleosynthesis_chamber.addRecipe(<liquid:deuterium>*100, <liquid:deuterium>*100, <particle:muon>*1000, <liquid:tritium>*100, <liquid:hydrogen>*100, 4030, 1000)`
 
 # 粒子
 下面是本模组中所有粒子的列表：
@@ -104,15 +123,15 @@
 | photon | gluon | w_plus_boson  | z_boson               | higgs_boson |
 |        |       | w_minus_boson |                       |             |
 
-| 重子    |             |
-|------------|-------------|
-| proton     | neutron     |
-| antiproton | antineutron |
+| 重子    |             |                     |                  |                |                 |
+|------------|-------------|---------------------|------------------|----------------|-----------------|
+| proton     | neutron     | delta_plus_plus     | delta_minus      | sigma_plus     | sigma_minus     |
+| antiproton | antineutron | antidelta_plus_plus | antidelta_minus  | antisigma_plus | antisigma_minus |
 
-| 原子核/离子  |            |            |           |           |
-|--------------|------------|------------|-----------|-----------|
-| deuteron     | triton     | helion     | alpha     | boron_ion |
-| antideuteron | antitriton | antihelion | antialpha |           |
+| 原子核/离子  |            |            |           |                |
+|--------------|------------|------------|-----------|----------------|
+| deuteron     | triton     | helion     | alpha     | boron_ion      |
+| antideuteron | antitriton | antihelion | antialpha | calcium_48_ion |
 
 | 介子 |  |  |
 |-|-|-|
