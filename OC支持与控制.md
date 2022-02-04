@@ -34,7 +34,7 @@
 
 * getHeatingInfo()
 
-返回表格（加速器组件产热 `internal_heating`，环境产热 `external_heating`，最大环境产热 `max_external_heating`，环境温度 `ambient_temperature`)。热量产出的信息。
+返回表格（加速器组件产热 `internal_heating`，环境产热 `external_heating`，最大环境产热 `max_external_heating`，环境温度 `ambient_temperature`)。产热的信息。
 
 * getSizeInfo()
 
@@ -46,7 +46,7 @@
 
 * getEnergyInfo()
 
-返回表格（需要能量（单位：RF/t） `energy_required`，能量存储（单位：RF） `energy_stored`，能量空间（单位：RF） `energy_capacity`，能量效能 `energy_efficiency`）。加速器能量的信息。
+返回表格（需要能量（单位：RF/t） `energy_required`，能量存储（单位：RF） `energy_stored`，能量空间（单位：RF） `energy_capacity`，能量效率 `energy_efficiency`）。加速器能量的信息。
 
 * getStats()
 

@@ -5,7 +5,7 @@
 
 在 CrT 中，物品堆或流体堆由 `<minecraft:stick>` 或 `<liquid:water>` 一类对象定义。对象后的运算符（例如 `*`）可以修饰它，例如 `<minecraft:stick>*12` 代表此物品堆有 12 个物品。流体堆亦然。
 
-粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为 1 pu、所携能量为 0 keV、聚焦为 0 的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 等同于 `10004.2`。
+粒子堆的语法则类似于 `<particle:proton>`，但由于粒子堆的数据种类更多，相比之下其包含的运算符也更多。`*` 仍然表示对象的多少，即粒子数量（单位：pu）；`^` 表示粒子堆所携的能量（单位：keV）；`~` 表示粒子堆的聚焦。`<particle:electron>` 自身表示一个数量为 1 pu、所携能量为 0 keV、聚焦为 0 的电子粒子堆（电子，1 pu，0 keV，0），`<particle:electron>~4.2` 则表示（电子，1 pu，0 keV，4.2）。`((<particle:electron>*50)^1000)~4.2` 则是包含多个修饰符时的效果，本例表示（电子，50 pu，1000 keV，4.2）。注意：运算需要 `()` 来实现，若没有 `()` 则运算符会被应用至数字上，这样效果便会有偏差，例如 `1000~4.2` 与 `10004.2` 相同。
 
 其余部分则与核电工艺自身的 CrT 兼容相同，例如 `null` 代表空粒子堆，等等。
 
@@ -19,7 +19,7 @@
 * mods.qmd.ore_leacher.removeRecipeWithOutput(IIngredient outputItem1, IIngredient  outputItem2, IIngredient  outputItem3)
 * mods.qmd.ore_leacher.removeRecipeWithInput(IIngredient inputItem, IIngredient inputFluid1, inputFluid2, IIngredient inputFluid3)
 
-### 例子
+### 示例
 `mods.qmd.ore_leacher.addRecipe(<ore:oreUranium>, <liquid:nitric_acid>*16, <liquid:water>*20, <liquid:sulfuric_acid>*16, <ore:dustUranium>*3,<ore:dustCopper>*2,<ore:dustChromium>, 1.0, 5.0, 0.001);`
 
 
@@ -38,7 +38,7 @@
 * mods.qmd.target_chamber.removeRecipeWithInput(IIngredient inputItem, IIngredient inputParticle)
 * mods.qmd.target_chamber.removeAllRecipes()
 
-### 例子
+### 示例
 `mods.qmd.target_chamber.addRecipe(<ore:ingotGold>, ((<particle:tau>*10000000)^50000)~2.0, <minecraft:diamond>, <particle:positron>*2, <particle:higgs_boson>, <particle:electron>*2, 53000, 0.53, -20000, 0.001);`
 
 **注意：**
@@ -49,7 +49,7 @@
 * mods.qmd.decay_chamber.removeRecipeWithInput(IIngredient inputParticle)
 * mods.qmd.decay_chamber.removeAllRecipes()
 
-### 例子
+### 示例
 `mods.qmd.target_chamber.addRecipe(<particle:tau>, <particle:electron_antineutrino>, <particle:tua_neutrino>, <particle:electron>, 0.5)`
 
 **注意：**
@@ -60,7 +60,7 @@
 * mods.qmd.collision_chamber.removeRecipeWithInput(IIngredient input1Particle, IIngredient input2Particle)
 * mods.qmd.collision_chamber.removeAllRecipes()
 
-### 例子 
+### 示例 
 `mods.qmd.collision_chamber.addRecipe((<particle:proton>^137378000)~5, (<particle:proton>^137378000)~5, <particle:higgs_boson>*2, <particle:sigma_plus>, <particle:kaon_plus>, null,3, 0.01,-249778000)`
 
 **注意：**
@@ -71,7 +71,7 @@
 * mods.qmd.beam_dump.removeRecipeWithInput(IIngredient inputParticle)
 * mods.qmd.beam_dump.removeAllRecipes()
 
-### 例子
+### 示例
 `mods.qmd.beam_dump.addRecipe(<particle:higgs_boson>^50000, <liquid:water>, 100000);`
 
 ## 离子源
@@ -79,7 +79,7 @@
 * mods.qmd.accelerator_source.removeRecipeWithInput(IIngredient inputItem)
 * mods.qmd.accelerator_source.removeAllRecipes()
 
-### 例子
+### 示例
 `mods.qmd.accelerator_source.addRecipe(<minecraft:dirt>, ((<particle:pion_plus>*30)^500)~0.2);`
 
 **注意：**
@@ -91,7 +91,7 @@
 * mods.qmd.accelerator_cooling.removeWithOutput(IIngredient outputFluid)
 * mods.qmd.accelerator_cooling.removeWithInput(IIngredient inputItem)
 
-### 例子
+### 示例
 `mods.qmd.accelerator_cooling.addRecipe(<liquid:liquid_neon>, <liquid:neon>*64,1000);`
 
 **注意：**
@@ -102,7 +102,7 @@
 * mods.qmd.nucleosynthesis_chamber.removeRecipeWithInput(IIngredient inputFluid1, IIngredient inputFluid2, IIngredient inputParticle) 
 * mods.qmd.nucleosynthesis_chamber.removeAllRecipes()
 
-### 例子
+### 示例
 `mods.qmd.nucleosynthesis_chamber.addRecipe(<liquid:deuterium>*100, <liquid:deuterium>*100, <particle:muon>*1000, <liquid:tritium>*100, <liquid:hydrogen>*100, 1000, 4030))`
 
 # 粒子
@@ -163,7 +163,7 @@
 
 * mods.qmd.particle.addAntiParticle(IIngredient particle, IIngredient antiParticle)
 
-### 例子
+### 示例
 如果你想要添加一个铀-238 离子及其反粒子，你可以参考下面的内容：
 
 在某一脚本中：
