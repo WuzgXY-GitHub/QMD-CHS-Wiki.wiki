@@ -38,7 +38,7 @@
 
 * getSizeInfo()
 
-返回表格（X轴长度 `x_length`，Y轴长度 `y_length`，Z轴长度 `z_length`，整体体积 `volume`，表面积 `surface_area`）。加速器尺寸的信息。
+返回表格（X 轴长度 `x_length`，Y 轴长度 `y_length`，Z 轴长度 `z_length`，整体体积 `volume`，表面积 `surface_area`）。加速器尺寸的信息。
 
 * getBeamInfo()
 
@@ -46,7 +46,7 @@
 
 * getEnergyInfo()
 
-返回表格（需要能量（单位：RF/t） `energy_required`，能量存储（单位：RF） `energy_stored`，能量空间（单位：RF） `energy_capacity`，能量效率 `energy_efficiency`）。加速器能量的信息。
+返回表格（所需能量（单位：RF/t） `energy_required`，能量存储（单位：RF） `energy_stored`，能量空间（单位：RF） `energy_capacity`，能量效率 `energy_efficiency`）。加速器能量的信息。
 
 * getStats()
 
@@ -82,7 +82,7 @@
 
 * setEnergyPercetage(整型丨能量百分点 `energyPercentage`)
 
-返回整型。将输出粒子能量变为最大能量与此百分比的乘积（操纵减速器时，输出的会是本百分比与一的差，例如15%变为85%）。范围为[5,100]或0，设为0时将彻底关闭加速器。操纵束流转向器时仅会打开/关闭结构。
+返回整型。将输出粒子能量变为最大能量与此百分比的乘积（操纵减速器时，输出的会是本百分比与一的差，例如15%变为85%）。范围为 [5,100] 或 0，设为 0 时将彻底关闭加速器。操纵束流转向器时仅会打开/关闭结构。
 
 * getEnergyPercetage()
 
